@@ -9,5 +9,34 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-205744-7BA9-KimberlingMosesConjecture6ResidueClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $h,k$ be integers with $h\\ge 2$ and $k\\ge 2$. Let $a=(a_n)_{n\\ge 0}$ and $b=(b_n)_{n\\ge 0}$ be strictly increasing complementary sequences of positive integers with $b_0=1$ and $a_n=b_{hn}+b_{khn}$ for every $n\\ge 0$. Is the range of $a$ exactly the set of positive integers congruent to one of its first $k+1$ terms modulo $(k+1)(2k+h+1)$?\n\n$$\n\\{a_n:n\\ge 0\\}=\\{x\\in\\mathbb{Z}_{>0}:\\exists\\,i\\in\\{0,\\ldots,k\\},\\ x\\equiv a_i\\pmod{(k+1)(2k+h+1)}\\}.\n$$\n",
+          "title": "Kimberling–Moses Conjecture 6 on residue classes of complementary sequences",
+          "value": "The assertion asks whether a single prescribed modulus and the initial terms determine every member of the first sequence in an advanced complementary equation."
+        },
+        "zh": {
+          "statement": "设 $h,k$ 为整数，且 $h\\ge 2$、$k\\ge 2$。设 $a=(a_n)_{n\\ge 0}$ 和 $b=(b_n)_{n\\ge 0}$ 是严格递增的正整数互补序列，$b_0=1$，且对每个 $n\\ge 0$ 都有 $a_n=b_{hn}+b_{khn}$。$a$ 的值域是否恰为与其前 $k+1$ 项中的某一项模 $(k+1)(2k+h+1)$ 同余的全体正整数？\n\n$$\n\\{a_n:n\\ge 0\\}=\\{x\\in\\mathbb{Z}_{>0}:\\exists\\,i\\in\\{0,\\ldots,k\\},\\ x\\equiv a_i\\pmod{(k+1)(2k+h+1)}\\}.\n$$",
+          "title": "Kimberling–Moses 猜想 6：互补序列的剩余类",
+          "value": "该断言询问，对含超前下标的互补方程，能否用指定模数和有限个初始项确定第一条序列的全部取值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling",
+          "Peter J. C. Moses"
+        ],
+        "locator": "§3, printed p. 8, Conjecture 6, the sentence beginning “The sequence a consists of the positive integers”.",
+        "path": "README.md",
+        "prior_credit": "Kimberling and Moses posed the general residue-class assertion in Conjecture 6. Their Theorem 3 establishes the case h=k=2, and the fourth row of their Table 2 lists the prefix 2, 13, 23, 32 for h=3, k=2. The listed term 32 is congruent to 8 modulo 24, which differs from all three listed initial residues.",
+        "revision": "48328e2292bee53439c986fda4bea2b25eae72cf",
+        "sha256": "4c4bb0448f373dc7ed3cd19be846c1a97defeb99fc7b247352f02366356f62a8"
+      },
+      "state": "preparing",
+      "target_digest": "5929f4f8586f6d53d741901f85bf779772d1e94ada8de7cde96522b5a49b94e5"
+    }
+  }
 }
