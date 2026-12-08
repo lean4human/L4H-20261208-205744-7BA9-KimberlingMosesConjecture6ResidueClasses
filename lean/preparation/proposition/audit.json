@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is an index but cannot be a term value.",
+      "clause": "positive-increasing-pair",
+      "conclusion": "These fields specify the enumerations that occur in the assertion.",
+      "definitions": "Section 1 defines N as the positive integers. StrictMono is strict increase on the ordered natural indices.",
+      "dependencies": "Section 1, printed p. 2 and the opening sentence of Conjecture 6, printed p. 8. Conjecture 6, p. 8: “the strictly increasing complementary sequences”. Section 1, p. 2: “a = (aₙ) denotes an increasing sequence in N” and b enumerates the complement in increasing order.",
+      "hypotheses": "The pair must consist of strictly increasing sequences of positive integers.",
+      "nonvacuity": "The block construction with h=3 and k=2 gives two infinite strictly increasing positive sequences. The local Lean verification checks all four fields.",
+      "quantifiers": "Both sequences have domain ℕ, including zero. Positivity applies at every index.",
+      "scope_and_credit": "These are the common complementary sequence definitions of Clark Kimberling and Peter J. C. Moses, 2021.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coverage is restricted to x>0 as in the paper. Strict increase of b on all natural indices yields an infinite complement.",
+      "clause": "partition",
+      "conclusion": "The proposed membership equality applies to A of such a pair.",
+      "definitions": "The ranges of a and b are the sets A and B. The existence of a b-index for each positive integer outside A follows from covers and disjoint.",
+      "dependencies": "Section 1, p. 2. Section 1, p. 2: “the complement in N of the set A = {aₙ : n ≥ 0} is infinite. We write the complement as B and denote by b = (bₙ) the sequence of numbers in B in increasing order.”",
+      "hypotheses": "Together with positivity and strict increase, the fields make b the increasing enumeration of the complement of A.",
+      "nonvacuity": "The independently compiled block proof constructs all coverage witnesses and verifies disjointness.",
+      "quantifiers": "Disjointness holds for every pair of indices, coverage for each positive integer.",
+      "scope_and_credit": "The partition corresponds to the authors’ definition throughout the article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0, both subscripts are zero and the equation forces a₀=2.",
+      "clause": "initial-value-and-equation",
+      "conclusion": "The two advances match the printed subscripts.",
+      "definitions": "The two b-arguments are h*n and k*h*n with the same h,k and the same b.",
+      "dependencies": "Conjecture 6 on printed p. 8. Table 2 fourth row uses the absolute advances 3 and 6. Section 7.1 uses the second absolute advance as a program parameter. Conjecture 6, p. 8: “aₙ = bₕₙ + bₖₕₙ, where h ≥ 2, k ≥ 2, and b₀ = 1.”",
+      "hypotheses": "The structure fixes b₀=1 and the displayed equation.",
+      "nonvacuity": "For h=3,k=2 the constructed pair satisfies aₙ=b₃ₙ+b₆ₙ at every index by reduction to nine index residues.",
+      "quantifiers": "The initial value is at zero; the same equality is required for every natural n.",
+      "scope_and_credit": "The defining equation is precisely the one used in the 2021 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "h=2 and k=2 are included. The target has no finite sample cap.",
+      "clause": "parameters-and-positive-membership",
+      "conclusion": "The resulting predicate is asserted for every positive integer.",
+      "definitions": "The integer domain h,k≥2 is equivalent to natural numbers subject to these lower bounds.",
+      "dependencies": "Printed pp. 5–6, Theorem 3 and printed p. 8, Conjecture 6. Conjecture 6, p. 8: “where h ≥ 2, k ≥ 2” and “The sequence a consists of the positive integers”.",
+      "hypotheses": "The two lower bounds and the complementary-equation structure are the source premises.",
+      "nonvacuity": "Theorem 3 treats h=k=2. A different admissible pair at h=3,k=2 is explicitly constructed and verified in Lean.",
+      "quantifiers": "All h,k, all qualifying pairs and all positive candidate values are quantified.",
+      "scope_and_credit": "Theorem 3 is prior credit for the special case. The general assertion was posed by the two authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index bound i≤k includes a₀ and aₖ. The modulus is positive for h,k≥2.",
+      "clause": "range-equality-and-modulus",
+      "conclusion": "The biconditional gives both inclusions of the stated equality of sets, with literal printed modulus.",
+      "definitions": "For natural numbers and the positive modulus, equality of remainders expresses congruence. The prefix consists of actual terms of a.",
+      "dependencies": "Conjecture 6, printed p. 8, and Table 2, fourth row on the same page. Conjecture 6, p. 8: “The sequence a consists of the positive integers congruent modulo (k + 1)(2k + h + 1) to the numbers in {a₀, a₁, …, aₖ}”.",
+      "hypotheses": "The preceding premises ensure positivity, complementarity and the equation. The separately printed recurrence and initial-term predictions are adjacent conclusions of Conjecture 6.",
+      "nonvacuity": "At h=3,k=2 the modulus is 24. The verified pair has a₃=32 with residue 8, and its initial residues are 2,13,23. Local compilation establishes the negation of the exact target.",
+      "quantifiers": "Existence of a range index is equivalent to existence of a prefix index i from 0 through k, for every positive x.",
+      "scope_and_credit": "The authors’ table provides the counterexample prefix. The complete counterexample construction is independently verified in Lean for this registration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f84df479bda5da770046f0181bda2637a696fcbc2a721759b27b5e36f7cd8ea5",
+  "repository": "lean4human/L4H-20261208-205744-7BA9-KimberlingMosesConjecture6ResidueClasses",
+  "reviewer_operation": "site-review-W9iHeaoTtEmLkxxOj_Qeag-WptE_daeDKDZPHdgVh_w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Independently downloaded the exact journal PDF (SHA-256 6a3960f8265c40450610ace2f1d66dcbc00be8f6ee601d03deee771e47ed37be). The opening assumptions of Conjecture 6 and §1 definitions match the frozen structure; the printed range sentence is identical in scope to the target membership biconditional. The recurrence sentences belong to distinct sibling targets. The frozen README, portal preparation target, formal target and bilingual administrative content were checked against revision 1. The frozen Target.lean has SHA-256 5929f4f8586f6d53d741901f85bf779772d1e94ada8de7cde96522b5a49b94e5. Table 2 fourth row gives a prefix inconsistent with the stated modulus; the independently compiled solution constructs an infinite admissible pair and proves the exact negation using that prefix. The paper registers the literal claim as a conjecture, with the authors and year accurately credited. The fixed upstream offset-comparison and uniqueness-threshold declarations address separate claims.",
+  "source_digest": "4c4bb0448f373dc7ed3cd19be846c1a97defeb99fc7b247352f02366356f62a8",
+  "target_id": "proposition"
+}
