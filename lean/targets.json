@@ -24,6 +24,30 @@
           "value": "该断言询问，对含超前下标的互补方程，能否用指定模数和有限个初始项确定第一条序列的全部取值。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameter lower bounds are inclusive, the hypothesis at n=0 yields a₀=2, and the set of prefix indices is exactly 0,…,k.",
+        "correspondence": {
+          "conclusion": "For each positive x, x belongs to the range of a iff x is congruent to one of a₀,…,aₖ modulo (k+1)(2k+h+1).",
+          "correspondence": "The exact same quantifiers and restrictions are present in the English and Chinese statements and in wishpool_target_prop. Congruence is equality of natural remainders modulo the positive printed modulus.",
+          "definitions": "Two strictly increasing sequences ℕ→ℕ with positive values, disjoint ranges and coverage of all positive integers.",
+          "hypotheses": "h,k≥2, b₀=1 and aₙ=bₕₙ+bₖₕₙ for every n≥0.",
+          "reviewer": "site-review-W9iHeaoTtEmLkxxOj_Qeag-WptE_daeDKDZPHdgVh_w",
+          "scope": "The residue-class assertion is independently registered. The other sentences of Conjecture 6 are the separate first-sequence recurrence and initial terms, and second-sequence recurrence.",
+          "source_statement": "The literal residue-class sentence of Conjecture 6 on printed p. 8 of the journal PDF, with complementary sequence definitions on printed p. 2."
+        },
+        "dependencies": "Section 1 definitions, the printed Conjecture 6 equation and modulus, and standard natural-order and remainder notions from Mathlib. The solution needs only the target module.",
+        "domains": "Natural indices from zero, positive integer terms and positive membership values, integer h,k at least 2.",
+        "evidence": {
+          "audit_sha256": "cf2d15f1e8c455fd80753c3585a8a51cf296df89181d25c118a12a5115c101e2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f84df479bda5da770046f0181bda2637a696fcbc2a721759b27b5e36f7cd8ea5"
+        },
+        "nonvacuity": "The h=k=2 special case is described by Theorem 3. The local independently compiled disproof explicitly verifies an admissible h=3,k=2 pair for all indices and all positive values.",
+        "preparer": "site-publication-48328e2292bee53439c986fda4bea2b25eae72cf",
+        "reviewer": "site-review-W9iHeaoTtEmLkxxOj_Qeag-WptE_daeDKDZPHdgVh_w",
+        "source_sha256": "4c4bb0448f373dc7ed3cd19be846c1a97defeb99fc7b247352f02366356f62a8",
+        "target_digest": "5929f4f8586f6d53d741901f85bf779772d1e94ada8de7cde96522b5a49b94e5"
+      },
       "source": {
         "authors": [
           "Clark Kimberling",
@@ -35,7 +59,7 @@
         "revision": "48328e2292bee53439c986fda4bea2b25eae72cf",
         "sha256": "4c4bb0448f373dc7ed3cd19be846c1a97defeb99fc7b247352f02366356f62a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5929f4f8586f6d53d741901f85bf779772d1e94ada8de7cde96522b5a49b94e5"
     }
   }
