@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "strictly increasing complementary sequences of positive integers",
+      "id": "positive-increasing-pair",
+      "lean_fragment": "a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ n : ℕ, 0 < a n\n  b_pos : ∀ n : ℕ, 0 < b n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Complementary means that the two ranges are disjoint and their union is the set of all positive integers.",
+      "id": "partition",
+      "lean_fragment": "disjoint : ∀ i j : ℕ, a i ≠ b j\n  covers : ∀ x : ℕ, 0 < x → (∃ i : ℕ, a i = x) ∨ (∃ j : ℕ, b j = x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $b_0=1$ and $a_n=b_{hn}+b_{khn}$ for every $n\\ge 0$.",
+      "id": "initial-value-and-equation",
+      "lean_fragment": "b_zero : b 0 = 1\n  equation : ∀ n : ℕ, a n = b (h * n) + b (k * h * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h,k$ be integers with $h\\ge 2$ and $k\\ge 2$.",
+      "id": "parameters-and-positive-membership",
+      "lean_fragment": "∀ (h k : ℕ) (a b : ℕ → ℕ), 2 ≤ h → 2 ≤ k → KimberlingMoses6Solution h k a b →\n    ∀ x : ℕ, 0 < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\{a_n:n\\ge 0\\}=\\{x\\in\\mathbb{Z}_{>0}:\\exists\\,i\\in\\{0,\\ldots,k\\},\\ x\\equiv a_i\\pmod{(k+1)(2k+h+1)}\\}.",
+      "id": "range-equality-and-modulus",
+      "lean_fragment": "((∃ n : ℕ, a n = x) ↔\n        ∃ i : ℕ, i ≤ k ∧ x % ((k + 1) * (2 * k + h + 1)) =\n          a i % ((k + 1) * (2 * k + h + 1)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-48328e2292bee53439c986fda4bea2b25eae72cf",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition gives equality of the full range with the union of the specified congruence classes, expressed by a universal membership biconditional under the original hypotheses.",
+      "credit": "Clark Kimberling and Peter J. C. Moses, Complementary Equations with Advanced Subscripts, Journal of Integer Sequences 24 (2021), Article 21.3.3, §3, p. 8, Conjecture 6. Theorem 3 establishes h=k=2 and Table 2 gives the h=3,k=2 prefix.",
+      "motivation": "Section 3 asks for exact descriptions of the complementary sequences for advanced subscripts. This clause of Conjecture 6 predicts the full range of the first sequence from a prescribed modulus and its first k+1 terms.",
+      "statement": "Let $h,k$ be integers with $h\\ge 2$ and $k\\ge 2$. Let $a=(a_n)_{n\\ge 0}$ and $b=(b_n)_{n\\ge 0}$ be strictly increasing complementary sequences of positive integers with $b_0=1$ and $a_n=b_{hn}+b_{khn}$ for every $n\\ge 0$. Is the range of $a$ exactly the set of positive integers congruent to one of its first $k+1$ terms modulo $(k+1)(2k+h+1)$?\n\n$$\n\\{a_n:n\\ge 0\\}=\\{x\\in\\mathbb{Z}_{>0}:\\exists\\,i\\in\\{0,\\ldots,k\\},\\ x\\equiv a_i\\pmod{(k+1)(2k+h+1)}\\}.\n$$\n",
+      "title": "Kimberling–Moses Conjecture 6 on residue classes of complementary sequences"
+    },
+    "zh": {
+      "contribution": "登记命题在原文的全部假设下，用对每个正整数成立的成员资格双条件表达值域与指定剩余类并集的相等。",
+      "credit": "Clark Kimberling 与 Peter J. C. Moses，2021 年 Journal of Integer Sequences 第 24 卷文章 21.3.3，第 3 节印刷第 8 页猜想 6。原文定理 3 给出 h=k=2 的特例，表 2 给出 h=3、k=2 的序列前缀。",
+      "motivation": "论文第 3 节研究带超前下标的互补序列。猜想 6 的这一断言询问能否利用指定模数和前 k+1 项准确刻画第一条序列的全部取值。",
+      "statement": "设 $h,k$ 为整数，且 $h\\ge 2$、$k\\ge 2$。设 $a=(a_n)_{n\\ge 0}$ 和 $b=(b_n)_{n\\ge 0}$ 是严格递增的正整数互补序列，$b_0=1$，且对每个 $n\\ge 0$ 都有 $a_n=b_{hn}+b_{khn}$。$a$ 的值域是否恰为与其前 $k+1$ 项中的某一项模 $(k+1)(2k+h+1)$ 同余的全体正整数？\n\n$$\n\\{a_n:n\\ge 0\\}=\\{x\\in\\mathbb{Z}_{>0}:\\exists\\,i\\in\\{0,\\ldots,k\\},\\ x\\equiv a_i\\pmod{(k+1)(2k+h+1)}\\}.\n$$",
+      "title": "Kimberling–Moses 猜想 6：互补序列的剩余类"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-205744-7BA9-KimberlingMosesConjecture6ResidueClasses",
+  "review_scope": {
+    "boundary_cases": "The parameter lower bounds are inclusive, the hypothesis at n=0 yields a₀=2, and the set of prefix indices is exactly 0,…,k.",
+    "correspondence": {
+      "conclusion": "For each positive x, x belongs to the range of a iff x is congruent to one of a₀,…,aₖ modulo (k+1)(2k+h+1).",
+      "correspondence": "The exact same quantifiers and restrictions are present in the English and Chinese statements and in wishpool_target_prop. Congruence is equality of natural remainders modulo the positive printed modulus.",
+      "definitions": "Two strictly increasing sequences ℕ→ℕ with positive values, disjoint ranges and coverage of all positive integers.",
+      "hypotheses": "h,k≥2, b₀=1 and aₙ=bₕₙ+bₖₕₙ for every n≥0.",
+      "reviewer": "site-review-W9iHeaoTtEmLkxxOj_Qeag-WptE_daeDKDZPHdgVh_w",
+      "scope": "The residue-class assertion is independently registered. The other sentences of Conjecture 6 are the separate first-sequence recurrence and initial terms, and second-sequence recurrence.",
+      "source_statement": "The literal residue-class sentence of Conjecture 6 on printed p. 8 of the journal PDF, with complementary sequence definitions on printed p. 2."
+    },
+    "dependencies": "Section 1 definitions, the printed Conjecture 6 equation and modulus, and standard natural-order and remainder notions from Mathlib. The solution needs only the target module.",
+    "domains": "Natural indices from zero, positive integer terms and positive membership values, integer h,k at least 2.",
+    "nonvacuity": "The h=k=2 special case is described by Theorem 3. The local independently compiled disproof explicitly verifies an admissible h=3,k=2 pair for all indices and all positive values.",
+    "preparer": "site-publication-48328e2292bee53439c986fda4bea2b25eae72cf",
+    "reviewer": "site-review-W9iHeaoTtEmLkxxOj_Qeag-WptE_daeDKDZPHdgVh_w",
+    "source_sha256": "4c4bb0448f373dc7ed3cd19be846c1a97defeb99fc7b247352f02366356f62a8",
+    "target_digest": "5929f4f8586f6d53d741901f85bf779772d1e94ada8de7cde96522b5a49b94e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling",
+      "Peter J. C. Moses"
+    ],
+    "locator": "§3, printed p. 8, Conjecture 6, the sentence beginning “The sequence a consists of the positive integers”.",
+    "path": "README.md",
+    "prior_credit": "Kimberling and Moses posed the general residue-class assertion in Conjecture 6. Their Theorem 3 establishes the case h=k=2, and the fourth row of their Table 2 lists the prefix 2, 13, 23, 32 for h=3, k=2. The listed term 32 is congruent to 8 modulo 24, which differs from all three listed initial residues.",
+    "revision": "48328e2292bee53439c986fda4bea2b25eae72cf",
+    "sha256": "4c4bb0448f373dc7ed3cd19be846c1a97defeb99fc7b247352f02366356f62a8"
+  },
+  "source_digest": "4c4bb0448f373dc7ed3cd19be846c1a97defeb99fc7b247352f02366356f62a8",
+  "sources": {
+    "README.md": {
+      "sha256": "4c4bb0448f373dc7ed3cd19be846c1a97defeb99fc7b247352f02366356f62a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Monotone.Basic\n\n/-- Increasing sequences of positive integers, indexed from zero, that partition\nthe positive integers and satisfy the complementary equation in Conjecture 6. -/\nstructure KimberlingMoses6Solution (h k : ℕ) (a b : ℕ → ℕ) : Prop where\n  a_mono : StrictMono a\n  b_mono : StrictMono b\n  a_pos : ∀ n : ℕ, 0 < a n\n  b_pos : ∀ n : ℕ, 0 < b n\n  disjoint : ∀ i j : ℕ, a i ≠ b j\n  covers : ∀ x : ℕ, 0 < x → (∃ i : ℕ, a i = x) ∨ (∃ j : ℕ, b j = x)\n  b_zero : b 0 = 1\n  equation : ∀ n : ℕ, a n = b (h * n) + b (k * h * n)\n\n/-- The residue-class assertion of Kimberling–Moses Conjecture 6,\nJ. Integer Sequences 24 (2021), Article 21.3.3, §3, p. 8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (h k : ℕ) (a b : ℕ → ℕ), 2 ≤ h → 2 ≤ k → KimberlingMoses6Solution h k a b →\n    ∀ x : ℕ, 0 < x →\n      ((∃ n : ℕ, a n = x) ↔\n        ∃ i : ℕ, i ≤ k ∧ x % ((k + 1) * (2 * k + h + 1)) =\n          a i % ((k + 1) * (2 * k + h + 1)))\n",
+    "state": "preparing",
+    "target_digest": "5929f4f8586f6d53d741901f85bf779772d1e94ada8de7cde96522b5a49b94e5"
+  },
+  "target_id": "proposition"
+}
